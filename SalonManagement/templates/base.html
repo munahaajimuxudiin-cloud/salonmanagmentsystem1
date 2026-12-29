@@ -1,0 +1,75 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Dashboard{% endblock %} | Salon Management System</title>
+    <link rel="stylesheet" href="{% static 'salon/styles.css' %}">
+    <script src="{% static 'salon/app.js' %}" defer></script>
+</head>
+<body data-section="{{ section }}">
+    {% include 'icons.html' %}
+    <div class="shell">
+        <aside class="sidebar">
+            <a class="brand" href="{% url 'dashboard' %}">
+                <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#scissors"/></svg></span>
+                <span>Salon Management System</span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="{% url 'dashboard' %}" {% if section == 'dashboard' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Dashboard</a>
+                <a href="{% url 'appointments' %}" {% if section == 'appointments' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Appointments</a>
+                <a href="{% url 'clients' %}" {% if section == 'clients' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#users"/></svg>Clients</a>
+                <a href="{% url 'services' %}" {% if section == 'services' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#scissors"/></svg>Services</a>
+            </nav>
+            <div class="profile">
+                <span class="avatar profile-avatar" aria-hidden="true">MM</span>
+                <span>Muno Muhidin<small>Owner</small></span>
+            </div>
+        </aside>
+        <main>
+            {% block content %}{% endblock %}
+            <div id="notice" class="notice" role="status" hidden></div>
+        </main>
+    </div>
+    <dialog id="appointment-dialog" aria-labelledby="appointment-title">
+        <form id="appointment-form">
+            <div class="dialog-heading">
+                <h2 id="appointment-title">New appointment</h2>
+                <button type="button" class="close" data-close aria-label="Dismiss">×</button>
+            </div>
+            <div>
+                <label>Client
+                    <input id="booking-search" type="search" autocomplete="off" required autofocus
+                           placeholder="Search by name or phone number" aria-controls="booking-results">
+                </label>
+                <input type="hidden" name="client">
+                <div id="booking-results" aria-live="polite" hidden></div>
+            </div>
+            <label>Service<select name="service" required></select></label>
+            <label>Stylist<select name="stylist" required></select></label>
+            <div class="fields">
+                <label>Date<input name="date" type="date" required></label>
+                <label>Time (EAT)<input name="time" type="time" required></label>
+            </div>
+            <label>Status<select name="status" required></select></label>
+            <p id="booking-error" role="alert" hidden></p>
+            <div class="dialog-actions">
+                <button class="button secondary" type="button" data-close>Close</button>
+                <button class="button primary" type="submit">Save appointment</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="delete-dialog" aria-labelledby="delete-title">
+        <form method="dialog">
+            <h2 id="delete-title">Confirm deletion</h2>
+            <p id="delete-message"></p>
+            <div class="dialog-actions">
+                <button class="button secondary" value="cancel">Cancel</button>
+                <button class="button danger" value="delete">Delete</button>
+            </div>
+        </form>
+    </dialog>
+    {{ demo_data|json_script:"demo-data" }}
+</body>
+</html>

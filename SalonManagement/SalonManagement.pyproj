@@ -1,0 +1,25 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{D677D592-DF85-416D-8245-03DA5B9472E0}</ProjectGuid>
+    <Name>SalonManagement</Name>
+    <ProjectHome>.</ProjectHome>
+    <StartupFile>manage.py</StartupFile>
+    <WorkingDirectory>.</WorkingDirectory>
+    <CommandLineArguments>runserver --noreload</CommandLineArguments>
+    <LaunchProvider>Standard Python launcher</LaunchProvider>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="manage.py" />
+    <Compile Include="salon\__init__.py" />
+    <Compile Include="salon\settings.py" />
+    <Compile Include="salon\urls.py" />
+    <Compile Include="salon\views.py" />
+    <Compile Include="salon\demo_data.py" />
+    <Content Include="templates\*.html" />
+    <Content Include="static\salon\*" />
+    <Content Include="requirements.txt" />
+    <Content Include="README.md" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
+</Project>

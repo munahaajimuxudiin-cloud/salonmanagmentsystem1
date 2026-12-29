@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Clients{% endblock %}
+{% block content %}
+    <header class="page-heading">
+        <div><h1>Clients</h1><p>Find contact details and view each client’s booking count.</p></div>
+        <button class="button primary" id="add-client" type="button"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>Add client</button>
+    </header>
+    <section class="panel">
+        <div class="toolbar">
+            <label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" id="client-search" placeholder="Search clients" aria-label="Search clients"></label>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Client</th><th scope="col">Email</th><th scope="col">Phone</th><th scope="col">Bookings</th><th scope="col">Actions</th></tr></thead>
+                <tbody id="client-rows"></tbody>
+            </table>
+        </div>
+        <p class="empty" id="client-empty" hidden>No clients match your search.</p>
+    </section>
+    <dialog id="client-dialog" aria-labelledby="client-title">
+        <form id="client-form">
+            <div class="dialog-heading">
+                <h2 id="client-title">Add client</h2>
+                <button class="close" type="button" data-close aria-label="Close">×</button>
+            </div>
+            <label>Full name<input name="name" required maxlength="70" pattern=".*\S.*" autocomplete="name"></label>
+            <label>Email (optional)<input name="email" type="email" maxlength="100" autocomplete="email"></label>
+            <label>Phone<input name="phone" required type="tel" placeholder="+252 61 000 0000" maxlength="30" pattern=".*[0-9].*" autocomplete="tel"></label>
+            <div class="dialog-actions">
+                <button class="button secondary" type="button" data-close>Close</button>
+                <button class="button primary" type="submit">Save client</button>
+            </div>
+        </form>
+    </dialog>
+{% endblock %}

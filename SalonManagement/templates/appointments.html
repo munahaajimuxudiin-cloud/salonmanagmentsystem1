@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+    <header class="page-heading">
+        <div><h1>Appointments</h1><p>Schedule visits and update booking statuses.</p></div>
+        {% include 'booking_button.html' %}
+    </header>
+    <section class="panel">
+        <div class="toolbar">
+            <label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" id="appointment-search" placeholder="Search appointments" aria-label="Search appointments"></label>
+            <input type="date" id="appointment-date" aria-label="Filter by date">
+            <select id="appointment-filter" aria-label="Filter by status"><option value="">All statuses</option></select>
+            <button type="button" id="clear-filters" class="link-button">Clear filters</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Client</th><th scope="col">Service</th><th scope="col">Date &amp; time</th><th scope="col">Stylist</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+                <tbody id="appointment-rows"></tbody>
+            </table>
+        </div>
+        <p class="empty" id="appointment-empty" hidden>No appointments match your filters.</p>
+    </section>
+{% endblock %}
